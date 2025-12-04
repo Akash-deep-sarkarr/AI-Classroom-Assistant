@@ -1,6 +1,6 @@
 """
-AI Classroom Assistant - Main Streamlit Application
-An offline AI tool that helps teachers generate teaching materials
+ClassroomGPT – AI Assistant for Teachers (Offline)
+An offline AI-powered tool that helps teachers instantly generate high-quality teaching materials
 """
 
 import streamlit as st
@@ -12,41 +12,175 @@ from modules import (
 
 # Page configuration
 st.set_page_config(
-    page_title="🧠 AI Classroom Assistant",
-    page_icon="📚",
+    page_title="ClassroomGPT",
+    page_icon="🎓",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS
+# Enhanced Custom CSS with Modern Design
 st.markdown("""
 <style>
+    * {
+        font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+    }
+    
+    .main-container {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        color: white;
+        box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+    }
+    
     .main-title {
-        color: #1f77b4;
-        font-size: 2.5em;
-        font-weight: bold;
-        margin-bottom: 10px;
+        font-size: 3.5em;
+        font-weight: 800;
+        color: #ffffff;
+        margin: 0;
+        text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        letter-spacing: -1px;
     }
-    .section-header {
-        color: #2472ac;
-        font-size: 1.8em;
-        font-weight: bold;
+    
+    .subtitle {
+        font-size: 1.2em;
+        color: #e0e0ff;
+        margin-top: 10px;
+        font-weight: 300;
+    }
+    
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 15px;
         margin-top: 20px;
-        margin-bottom: 15px;
     }
+    
+    .feature-box {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        color: white;
+        font-size: 0.9em;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+    }
+    
+    .feature-box:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-5px);
+    }
+    
+    .section-header {
+        color: #667eea;
+        font-size: 2em;
+        font-weight: 700;
+        margin-top: 30px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #667eea;
+    }
+    
+    .tab-label {
+        font-weight: 600;
+        font-size: 1.1em;
+    }
+    
     .success-box {
-        background-color: #d4edda;
-        border: 1px solid #c3e6cb;
-        border-radius: 5px;
-        padding: 15px;
+        background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 15px 0;
+        box-shadow: 0 4px 15px rgba(132, 250, 176, 0.2);
+        color: #2d5016;
+    }
+    
+    .info-box {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 15px 0;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        color: white;
+    }
+    
+    .warning-box {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 15px 0;
+        box-shadow: 0 4px 15px rgba(245, 87, 108, 0.2);
+        color: white;
+    }
+    
+    .button-custom {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .button-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 15px 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(102, 126, 234, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+        box-shadow: 0 8px 30px rgba(102, 126, 234, 0.15);
+        border-color: #667eea;
+    }
+    
+    .sidebar-title {
+        color: #667eea;
+        font-size: 1.5em;
+        font-weight: 700;
+    }
+    
+    .progress-bar {
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+        height: 4px;
+    }
+    
+    .metric-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        padding: 20px;
+        color: white;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+    }
+    
+    .metric-value {
+        font-size: 2em;
+        font-weight: 700;
         margin: 10px 0;
     }
-    .info-box {
-        background-color: #d1ecf1;
-        border: 1px solid #bee5eb;
-        border-radius: 5px;
-        padding: 15px;
-        margin: 10px 0;
+    
+    .metric-label {
+        font-size: 0.9em;
+        opacity: 0.9;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -64,16 +198,38 @@ if "document_loaded" not in st.session_state:
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
 
+# Header with gradient background
+st.markdown("""
+<div class="main-container">
+    <h1 class="main-title">🎓 ClassroomGPT</h1>
+    <p class="subtitle">AI Assistant for Teachers (Offline)</p>
+    <p style="margin-top: 15px; font-size: 1.05em;">
+        🚀 Generate professional teaching materials in seconds • 🔒 100% Offline • ⚡ Lightning-fast • 🎯 AI-Powered
+    </p>
+</div>
+""", unsafe_allow_html=True)
+
 # Sidebar
-st.sidebar.markdown("# 📚 AI Classroom Assistant")
+st.sidebar.markdown("""
+<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            border-radius: 12px; 
+            padding: 20px; 
+            color: white; 
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);">
+    <h2 style="margin: 0 0 10px 0;">📚 ClassroomGPT</h2>
+    <p style="margin: 0; font-size: 0.9em; opacity: 0.9;">Upload your teaching materials and generate content instantly!</p>
+</div>
+""", unsafe_allow_html=True)
+
 st.sidebar.markdown("---")
 
 # Sidebar: Document Upload
-st.sidebar.markdown("## 📤 Upload Document")
+st.sidebar.markdown("### 📤 Upload Your Document")
 uploaded_file = st.sidebar.file_uploader(
     "Choose a PDF or TXT file",
     type=["pdf", "txt"],
-    help="Upload textbook chapters or any educational content"
+    help="📋 Upload textbook chapters, lecture notes, or any educational content"
 )
 
 if uploaded_file:

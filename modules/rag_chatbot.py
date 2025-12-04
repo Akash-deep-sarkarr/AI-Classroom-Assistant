@@ -8,15 +8,15 @@ from modules.llama_model import generate_llm_response
 from typing import List, Dict
 
 
-def chatbot_respond(question: str, k: int = 4, score_threshold: float = 0.2) -> str:
-    """Generate a response to a teacher's question using RAG.
+def chatbot_respond(question: str, k: int = 2, score_threshold: float = 0.2) -> str:
+    """Generate a response to a teacher's question using RAG - OPTIMIZED FOR SPEED.
 
     Retrieves relevant chunks from the document and uses them as context
     for generating an accurate answer.
 
     Args:
         question: Teacher's question
-        k: Number of context chunks to retrieve
+        k: Number of context chunks to retrieve (reduced from 4)
         score_threshold: Minimum similarity score for retrieval
 
     Returns:
@@ -30,24 +30,18 @@ def chatbot_respond(question: str, k: int = 4, score_threshold: float = 0.2) -> 
     )
 
     if not context_chunks:
-        return "❌ I couldn't find relevant information about this in the uploaded document. Please try rephrasing your question."
+        return "Information not found in document. Please try rephrasing."
 
     # Build context from chunks
-    context = "\n".join(context_chunks)
+    context = " ".join(context_chunks[:2])  # Use only top 2
 
-    prompt = f"""
-You are an expert educator helping a teacher understand the chapter content.
-Use ONLY the provided context to answer the question. Do not add information from outside the context.
-
-CONTEXT FROM DOCUMENT:
+    prompt = f"""Answer based on this context:
 {context}
 
-TEACHER'S QUESTION: {question}
+Q: {question}
+A:"""
 
-ANSWER:
-"""
-
-    answer = generate_llm_response(prompt, max_tokens=300, temperature=0.5)
+    answer = generate_llm_response(prompt, max_tokens=200, temperature=0.5)  # REDUCED from 300
     return answer
 
 

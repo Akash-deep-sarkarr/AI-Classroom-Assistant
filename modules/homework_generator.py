@@ -10,16 +10,16 @@ from modules.llama_model import generate_llm_response
 
 def generate_homework_set(
     content: str,
-    total_questions: int = 15,
+    total_questions: int = 6,  # REDUCED from 15
     easy_ratio: float = 0.33,
     medium_ratio: float = 0.33,
     hard_ratio: float = 0.34
 ) -> Dict[str, List]:
-    """Generate a homework set with mixed difficulty levels.
+    """Generate a homework set with mixed difficulty levels - OPTIMIZED FOR SPEED.
 
     Args:
         content: Chapter content
-        total_questions: Total number of questions
+        total_questions: Total number of questions (reduced default)
         easy_ratio: Proportion of easy questions (0-1)
         medium_ratio: Proportion of medium questions (0-1)
         hard_ratio: Proportion of hard questions (0-1)
@@ -27,13 +27,13 @@ def generate_homework_set(
     Returns:
         Dictionary with homework structured by difficulty
     """
-    max_chars = 4000
+    max_chars = 1500  # REDUCED from 4000
     if len(content) > max_chars:
-        content = content[:max_chars] + "\n[... content truncated ...]"
+        content = content[:max_chars]
 
-    easy_count = int(total_questions * easy_ratio)
-    medium_count = int(total_questions * medium_ratio)
-    hard_count = int(total_questions * hard_ratio)
+    easy_count = max(1, int(total_questions * easy_ratio))
+    medium_count = max(1, int(total_questions * medium_ratio))
+    hard_count = max(1, int(total_questions * hard_ratio))
 
     homework = {
         "easy": [],
@@ -44,56 +44,20 @@ def generate_homework_set(
 
     # Generate easy questions
     if easy_count > 0:
-        easy_prompt = f"""
-Generate {easy_count} EASY homework questions suitable for basic understanding.
-Questions should be straightforward and directly from the chapter.
-
-Format each as:
-Q1: Simple question?
-Answer: Expected answer
-
-Chapter:
-{content}
-
-Easy Questions:
-"""
-        easy_response = generate_llm_response(easy_prompt, max_tokens=800, temperature=0.6)
+        easy_prompt = f"Generate {easy_count} EASY questions. Format: Q1: question? Answer: answer\n\nContent: {content}"
+        easy_response = generate_llm_response(easy_prompt, max_tokens=250, temperature=0.5)  # REDUCED from 800
         homework["easy"] = parse_homework_questions(easy_response)[:easy_count]
 
     # Generate medium questions
     if medium_count > 0:
-        medium_prompt = f"""
-Generate {medium_count} MEDIUM difficulty homework questions requiring understanding and application.
-Questions should require connecting concepts.
-
-Format each as:
-Q1: Question requiring explanation?
-Answer: Expected answer (2-3 sentences)
-
-Chapter:
-{content}
-
-Medium Questions:
-"""
-        medium_response = generate_llm_response(medium_prompt, max_tokens=1000, temperature=0.6)
+        medium_prompt = f"Generate {medium_count} MEDIUM questions. Format: Q1: question? Answer: answer\n\nContent: {content}"
+        medium_response = generate_llm_response(medium_prompt, max_tokens=250, temperature=0.5)  # REDUCED from 1000
         homework["medium"] = parse_homework_questions(medium_response)[:medium_count]
 
     # Generate hard questions
     if hard_count > 0:
-        hard_prompt = f"""
-Generate {hard_count} HARD homework questions requiring critical thinking, analysis, or application.
-These should challenge students to think deeply about the topic.
-
-Format each as:
-Q1: Challenging question?
-Answer: Expected answer outline
-
-Chapter:
-{content}
-
-Hard Questions:
-"""
-        hard_response = generate_llm_response(hard_prompt, max_tokens=1200, temperature=0.7)
+        hard_prompt = f"Generate {hard_count} HARD questions. Format: Q1: question? Answer: answer\n\nContent: {content}"
+        hard_response = generate_llm_response(hard_prompt, max_tokens=300, temperature=0.5)  # REDUCED from 1200
         homework["hard"] = parse_homework_questions(hard_response)[:hard_count]
 
     return homework

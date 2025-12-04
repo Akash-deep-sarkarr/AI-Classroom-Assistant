@@ -8,55 +8,40 @@ from typing import List, Dict
 from modules.llama_model import generate_llm_response
 
 
-def generate_mcq_questions(content: str, count: int = 10, difficulty: str = "medium") -> List[Dict]:
-    """Generate multiple choice questions.
+def generate_mcq_questions(content: str, count: int = 5, difficulty: str = "medium") -> List[Dict]:
+    """Generate multiple choice questions - OPTIMIZED FOR SPEED.
 
     Args:
         content: Chapter content
-        count: Number of questions
+        count: Number of questions (default reduced to 5)
         difficulty: "easy", "medium", or "hard"
 
     Returns:
         List of MCQ dictionaries
     """
-    max_chars = 3500
+    max_chars = 1500  # REDUCED from 3500
     if len(content) > max_chars:
-        content = content[:max_chars] + "\n[... content truncated ...]"
+        content = content[:max_chars]
 
-    difficulty_text = {
-        "easy": "simple foundational questions",
-        "medium": "questions requiring understanding of key concepts",
-        "hard": "challenging questions requiring critical thinking and application"
-    }[difficulty]
+    # REDUCED from full descriptions to simpler text
+    difficulty_map = {
+        "easy": "basic",
+        "medium": "standard",
+        "hard": "advanced"
+    }
+    difficulty_text = difficulty_map.get(difficulty, "standard")
 
-    prompt = f"""
-You are an expert educator. Generate {count} multiple choice questions that are {difficulty_text}.
+    prompt = f"""Generate {count} {difficulty_text} MCQs from this text.
+Format: Q1: question? A. option B. option C. option D. option Answer: A
 
-IMPORTANT: Follow this format EXACTLY:
+Text: {content}"""
 
-Q1: What is...?
-A. Option A
-B. Option B
-C. Option C
-D. Option D
-Answer: B
+    raw_output = generate_llm_response(prompt, max_tokens=400, temperature=0.5)  # REDUCED from 2000
 
-Q2: How does...?
-A. Option A
-B. Option B
-C. Option C
-D. Option D
-Answer: A
+    # ...existing code...
+    questions = parse_mcq_format(raw_output)
 
-(Continue for all {count} questions)
-
-Chapter Content:
-{content}
-
-Generate questions:
-"""
-
-    raw_output = generate_llm_response(prompt, max_tokens=2000, temperature=0.7)
+    return questions
 
     # Parse MCQ format
     questions = parse_mcq_format(raw_output)

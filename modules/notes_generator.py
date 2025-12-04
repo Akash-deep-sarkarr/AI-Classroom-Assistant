@@ -9,7 +9,7 @@ from typing import Dict, List
 
 
 def generate_lecture_notes(content: str, document_length: str = "medium") -> str:
-    """Generate comprehensive lecture notes from chapter content.
+    """Generate comprehensive lecture notes from chapter content - OPTIMIZED FOR SPEED.
 
     Args:
         content: Chapter text
@@ -19,42 +19,27 @@ def generate_lecture_notes(content: str, document_length: str = "medium") -> str
         Formatted lecture notes
     """
 
-    # Truncate to fit context window
-    max_chars = 3000 if document_length == "short" else 4000
+    # REDUCED from 4000 to 2000 for faster processing
+    max_chars = 1500 if document_length == "short" else 2000
     if len(content) > max_chars:
-        content = content[:max_chars] + "\n[... content truncated ...]"
+        content = content[:max_chars] + "\n[... truncated ...]"
 
     if document_length == "short":
-        instruction = """Generate SHORT lecture notes (200-300 words) with:
-- Overview (2-3 sentences)
-- 3-4 Key Concepts (bullet points)
-- Learning Outcomes (3-4 points)"""
+        instruction = "Generate SHORT notes (100-150 words): Overview, 3 Key Concepts, 2 Outcomes"
     elif document_length == "detailed":
-        instruction = """Generate DETAILED lecture notes (500+ words) with:
-- Overview (1 paragraph)
-- Learning Outcomes (5-6 points)
-- Key Concepts with explanations (5-7 main concepts)
-- Important Definitions (3-5 terms)
-- Real-world Applications (2-3 examples)"""
+        instruction = "Generate DETAILED notes (250-300 words): Overview, 5 Concepts, 3 Definitions, 2 Examples"
     else:  # medium
-        instruction = """Generate MEDIUM lecture notes (300-400 words) with:
-- Overview (2-3 sentences)
-- Learning Outcomes (4-5 points)
-- Key Concepts (4-5 concepts with brief explanation)
-- Important Definitions (3-4 terms)"""
+        instruction = "Generate MEDIUM notes (150-200 words): Overview, 4 Concepts, 3 Outcomes, 2 Definitions"
 
-    prompt = f"""
-You are an expert educator creating lesson materials for teachers.
+    prompt = f"""{instruction}
 
-{instruction}
-
-Chapter Content:
+Content:
 {content}
 
-Generate the lecture notes in a clear, structured format suitable for classroom teaching.
-"""
+Notes:"""
 
-    notes = generate_llm_response(prompt, max_tokens=1500, temperature=0.6)
+    # REDUCED from 1500 to 500 tokens for speed
+    notes = generate_llm_response(prompt, max_tokens=500, temperature=0.5)
     return notes
 
 

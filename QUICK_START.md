@@ -1,33 +1,119 @@
-# 🚀 Quick Start Guide - AI Classroom Assistant
+# 🚀 ClassroomGPT Quick Start Guide
 
-## 5-Minute Setup
+## Get Started in 5 Minutes ⚡
 
-### Prerequisites
-- Python 3.8+
-- 8GB RAM
+### ✅ Prerequisites
+- Python 3.8 or higher
+- 8GB RAM minimum
 - 8GB disk space
+- Internet (for one-time model download only)
 
-### Step 1: Install Dependencies (2 minutes)
+---
+
+## 📋 Installation Steps
+
+### **Step 1: Install Python Dependencies** (2 minutes)
+
 ```bash
-cd AI_Classroom_Assistant
+cd E:\PROJECTT\AI_Classroom_Assistant
 pip install -r requirements.txt
 ```
 
-### Step 2: Download Model (5 minutes)
-Download from: https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.1-GGUF
+### **Step 2: Download AI Model** (One-time, ~15 minutes)
 
-File: `mistral-7b-instruct-v0.1.Q4_K_M.gguf` (~4GB)
+**File:** `mistral-7b-instruct-v0.1.Q4_K_M.gguf` (~4GB)
 
-Place in: `AI_Classroom_Assistant/models/`
+**Download from:** https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.1-GGUF
 
-### Step 3: Run Application (1 minute)
+**Steps:**
+1. Go to the link above
+2. Click on the file name
+3. Download to your computer
+4. Move to: `E:\PROJECTT\AI_Classroom_Assistant\models\`
+
+**Result:** Should have `models/mistral-7b-instruct-v0.1.Q4_K_M.gguf` (~4GB)
+
+### **Step 3: Run the Application** (1 minute)
+
 ```bash
-streamlit run app.py
+cd E:\PROJECTT\AI_Classroom_Assistant
+streamlit run app.py --server.port 8502
 ```
 
-Browser opens at `http://localhost:8501`
+### **Step 4: Open Browser** (Immediate)
+
+Click or paste into browser:
+```
+http://localhost:8502
+```
 
 ---
+
+## 🎯 Your First Use
+
+### **1. Upload a Document** (30 seconds)
+- Click "Upload Document" in sidebar
+- Select any PDF or TXT file
+- Wait for processing (5-30 seconds)
+
+### **2. Generate Materials** (5-15 seconds)
+- Go to any tab (Notes, Quiz, Homework, Chatbot)
+- Click "Generate"
+- Get instant results! ⚡
+
+### **3. Export Your Work** (2-3 seconds)
+- Go to "Export" tab
+- Choose format (PDF/DOCX/TXT)
+- Download!
+
+---
+
+## 📚 Example Workflow
+
+**Scenario:** You have a Biology chapter on Photosynthesis
+
+1. **Upload:** Chapter PDF
+2. **Generate:** 
+   - Lecture notes (10-15s)
+   - 5 MCQ questions (8-12s)
+   - Homework set (5-8s)
+3. **Ask:** Chatbot questions
+4. **Export:** All as PDF
+5. **Use:** In your class!
+
+**Total time: ~3 minutes** ⚡
+
+---
+
+## ⚙️ System Check
+
+Before running, verify everything is set up:
+
+```bash
+cd E:\PROJECTT\AI_Classroom_Assistant
+python verify_setup.py
+```
+
+Should show: ✅ All checks passed!
+
+---
+
+## 🆘 Troubleshooting
+
+### "Module not found" error
+```bash
+pip install -r requirements.txt
+```
+
+### "Model not found" error
+1. Check if file exists: `models/mistral-7b-instruct-v0.1.Q4_K_M.gguf`
+2. Download from HuggingFace if missing
+3. Restart application
+
+### Slow performance
+- Close other applications
+- Ensure 8GB+ RAM available
+- First generation is slowest (model loading)
 
 ## Your First Teaching Material (5 minutes)
 
