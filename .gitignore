@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Streamlit
+.streamlit/
+.streamlit_config.toml
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project specific
+models/*.gguf
+models/*.bin
+*.pkl
+*.npy
+*.index
+
+# Data and outputs
+data/
+embeddings/
+output/
+
+# Cache
+.cache
+*.cache
+debug_*.txt
+
+# Environment
+venv/
+env/
+.env
+
